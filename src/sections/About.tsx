@@ -1,6 +1,7 @@
 import { User } from 'lucide-react';
 import { Reveal } from '../components/Reveal';
-import { profile, skillGroups, experience } from '../data/profile';
+import { SkillsCarousel } from '../components/SkillsCarousel';
+import { profile, experience } from '../data/profile';
 
 export const About = () => (
   <section id="sobre-mi" className="mx-auto max-w-page px-5 py-16">
@@ -28,19 +29,6 @@ export const About = () => (
               </li>
             ))}
           </ul>
-
-          <div className="space-y-3 pt-4">
-            {skillGroups.map((g) => (
-              <div key={g.label}>
-                <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted">{g.label}</p>
-                <div className="flex flex-wrap gap-2">
-                  {g.items.map((i) => (
-                    <span key={i} className="tag">{i}</span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </Reveal>
 
@@ -54,6 +42,14 @@ export const About = () => (
             className="about-photo relative aspect-[4/5] w-full object-cover"
           />
         </div>
+      </Reveal>
+    </div>
+
+    <div className="mt-16">
+      <h3 className="mb-2 text-xl font-bold md:text-2xl">Lo que conozco</h3>
+      <p className="mb-4 text-sm text-muted">Tecnologías con las que he trabajado. Arrastra para girar.</p>
+      <Reveal direction="up">
+        <SkillsCarousel />
       </Reveal>
     </div>
   </section>
