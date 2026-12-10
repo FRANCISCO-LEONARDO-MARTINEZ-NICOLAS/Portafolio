@@ -1,18 +1,16 @@
 import { FileText } from 'lucide-react';
-import { Reveal } from '../components/Reveal';
 import { GithubIcon, LinkedinIcon } from '../components/BrandIcons';
 import { profile } from '../data/profile';
 
 export const Hero = () => (
   <section id="top" className="mx-auto flex max-w-page flex-col items-center px-5 pt-8 pb-16 text-center">
-    <Reveal direction="none" className="flex justify-center">
-      <img
-        src={profile.portrait}
-        alt={`Retrato de ${profile.name}`}
-        className="hero-photo -mb-4 w-56 select-none sm:w-64"
-        draggable={false}
-      />
-    </Reveal>
+    {/* Sin Reveal: un wrapper con transform aislaría el mix-blend-mode de la foto */}
+    <img
+      src={profile.portrait}
+      alt={`Retrato de ${profile.name}`}
+      className="hero-photo -mb-6 w-64 select-none sm:w-80"
+      draggable={false}
+    />
 
     <h1 className="relative text-3xl font-bold tracking-tight md:text-5xl">
       Hola <span aria-hidden="true">👋</span> soy {profile.name}

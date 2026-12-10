@@ -4,9 +4,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#050507',
-        night: '#090d16',
-        surface: '#11131a',
+        ink: '#000000',
+        night: '#0a0714',
+        surface: '#14111f',
         muted: '#a1a1aa',
         accent: '#facc15',
         ok: '#10b981',
