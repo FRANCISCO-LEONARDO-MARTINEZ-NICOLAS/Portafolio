@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { LayoutTemplate, Server, Database, Cpu, Sparkles, type LucideIcon } from 'lucide-react';
 import { skillGroups } from '../data/profile';
 
@@ -17,9 +17,15 @@ const SPEED = 14; // grados por segundo en modo "drift"
 const DEPTH_FADE = 0.55; // qué tanto se desvanecen las tarjetas lejanas
 const TILT = -5; // inclinación del anillo (grados)
 const PERSPECTIVE = 1800;
+const MIN_CARDS = 10; // mínimo de tarjetas en el anillo (si hay pocas, se repiten)
 
 export const SkillsCarousel = () => {
-  const items = skillGroups.flatMap((g) => g.items.map((name) => ({ name, group: g.label })));
+  const [active, setActive] = useState(skillGroups[0].label);
+
+  const group = skillGroups.find((g) => g.label === active) ?? skillGroups[0];
+  const base = group.items.map((name) => ({ name, group: group.label }));
+  const copies = Math.max(1, Math.ceil(MIN_CARDS / base.length));
+  const items = Array.from({ length: copies }, () => base).flat();
   const n = items.length;
   const step = 360 / n;
   const radius = Math.round((CARD + GAP) / 2 / Math.tan(Math.PI / n));
@@ -68,6 +74,13 @@ export const SkillsCarousel = () => {
     return () => cancelAnimationFrame(raf);
   }, [n, radius, step]);
 
+  const select = (label: string) => {
+    if (label === active) return;
+    s.current.angle = 0;
+    s.current.vel = 0;
+    setActive(label);
+  };
+
   const onPointerDown = (e: React.PointerEvent) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     Object.assign(s.current, { dragging: true, vel: 0, lastX: e.clientX, lastT: performance.now() });
@@ -90,9 +103,31 @@ export const SkillsCarousel = () => {
 
   return (
     <div>
+      <div role="tablist" aria-label="Categorías de habilidades" className="mb-2 flex flex-wrap justify-center gap-2">
+        {skillGroups.map((g) => {
+          const Icon = ICONS[g.label] ?? Sparkles;
+          const on = g.label === active;
+          return (
+            <button
+              key={g.label}
+              role="tab"
+              aria-selected={on}
+              onClick={() => select(g.label)}
+              className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-medium transition ${
+                on
+                  ? 'border-purple-400/60 bg-purple-500/20 text-white'
+                  : 'border-white/10 bg-surface text-muted hover:border-white/30 hover:text-white'
+              }`}
+            >
+              <Icon className="h-4 w-4" /> {g.label}
+            </button>
+          );
+        })}
+      </div>
+
       <ul className="sr-only">
-        {items.map((i) => (
-          <li key={i.name}>{i.group}: {i.name}</li>
+        {group.items.map((name) => (
+          <li key={name}>{group.label}: {name}</li>
         ))}
       </ul>
 
@@ -122,7 +157,7 @@ export const SkillsCarousel = () => {
               const Icon = ICONS[it.group] ?? Sparkles;
               return (
                 <div
-                  key={it.name}
+                  key={`${active}-${i}`}
                   ref={(el) => { cardRefs.current[i] = el; }}
                   className="absolute flex flex-col items-center justify-center gap-2 rounded-xl border border-white/10 bg-surface text-center shadow-lg shadow-black/50"
                   style={{

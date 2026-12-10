@@ -33,13 +33,12 @@ export const About = () => (
       </Reveal>
 
       <Reveal direction="up" delay={0.1}>
-        <div className="relative mx-auto w-full max-w-xs md:max-w-none">
-          <div aria-hidden="true" className="absolute inset-0 -z-0 scale-90 rounded-full bg-purple-600/30 blur-3xl" />
+        <div className="mx-auto w-full max-w-xs md:max-w-none">
           <img
             src={profile.secondaryPhoto}
             alt={`Foto de ${profile.name}`}
             loading="lazy"
-            className="about-photo relative aspect-[4/5] w-full object-cover"
+            className="about-photo aspect-[4/5] w-full border border-white/10 object-cover shadow-lg shadow-black/40"
           />
         </div>
       </Reveal>
