@@ -11,10 +11,10 @@ export const profile = {
   // Pendiente: coloca aquí tu URL de LinkedIn (si está vacío, el botón no se muestra)
   linkedin: '',
   // Foto principal (ideal: PNG sin fondo, medio cuerpo) y foto secundaria
-  portrait: '/images/Leonardo.jpg',
-  secondaryPhoto: '/images/Leonardo.jpg',
+  portrait: '/images/Leonardo.jpeg',
+  secondaryPhoto: '/images/Leonardo.jpeg',
   available: true,
-  headline: 'Pasante de Ciencias de la Informática en UPIICSA, IPN, especializado en',
+  headline: 'Licenciado en Ciencias de la informática, especializado en',
   specialty: 'desarrollo full-stack y arquitectura de software',
 };
 

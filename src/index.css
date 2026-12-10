@@ -35,9 +35,13 @@
 }
 
 @layer components {
-  .fade-mask {
-    -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+  .hero-photo {
+    height: auto;
+    object-fit: cover;
+    object-position: top center;
+    filter: contrast(1.05) brightness(0.95);
+    -webkit-mask-image: linear-gradient(to bottom, black 62%, transparent 98%);
+    mask-image: linear-gradient(to bottom, black 62%, transparent 98%);
   }
 
   .pill {

@@ -8,7 +8,7 @@ export default {
         night: '#090d16',
         surface: '#11131a',
         muted: '#a1a1aa',
-        accent: '#fbbf24',
+        accent: '#facc15',
         ok: '#10b981',
       },
       fontFamily: {

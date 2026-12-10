@@ -9,12 +9,12 @@ export const Hero = () => (
       <img
         src={profile.portrait}
         alt={`Retrato de ${profile.name}`}
-        className="fade-mask w-56 select-none object-cover md:w-64"
+        className="hero-photo -mb-4 w-56 select-none sm:w-64"
         draggable={false}
       />
     </Reveal>
 
-    <h1 className="mt-4 text-3xl font-bold tracking-tight md:text-5xl">
+    <h1 className="relative text-3xl font-bold tracking-tight md:text-5xl">
       Hola <span aria-hidden="true">👋</span> soy {profile.name}
     </h1>
 
