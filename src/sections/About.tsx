@@ -45,12 +45,15 @@ export const About = () => (
       </Reveal>
 
       <Reveal direction="up" delay={0.1}>
-        <img
-          src={profile.secondaryPhoto}
-          alt={`Foto de ${profile.name}`}
-          loading="lazy"
-          className="mx-auto aspect-[4/5] w-full max-w-xs rounded-2xl border border-white/10 object-cover shadow-lg shadow-black/40 md:max-w-none"
-        />
+        <div className="relative mx-auto w-full max-w-xs md:max-w-none">
+          <div aria-hidden="true" className="absolute inset-0 -z-0 scale-90 rounded-full bg-purple-600/30 blur-3xl" />
+          <img
+            src={profile.secondaryPhoto}
+            alt={`Foto de ${profile.name}`}
+            loading="lazy"
+            className="about-photo relative aspect-[4/5] w-full object-cover"
+          />
+        </div>
       </Reveal>
     </div>
   </section>

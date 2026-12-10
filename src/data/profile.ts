@@ -12,7 +12,7 @@ export const profile = {
   linkedin: '',
   // Foto principal (ideal: PNG sin fondo, medio cuerpo) y foto secundaria
   portrait: '/images/Leonardo.jpeg',
-  secondaryPhoto: '/images/Leonardo.jpeg',
+  secondaryPhoto: '/images/Leonardo2.jpeg',
   available: true,
   headline: 'Licenciado en Ciencias de la informática, especializado en',
   specialty: 'desarrollo full-stack y arquitectura de software',
