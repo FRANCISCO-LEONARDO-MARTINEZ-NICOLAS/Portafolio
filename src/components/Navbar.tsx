@@ -1,39 +1,48 @@
-import { useState } from 'react';
-import { useScroll, useMotionValueEvent } from 'framer-motion';
+import { useEffect, useState } from 'react';
+
+const links = [
+  { href: '#top', label: 'Inicio' },
+  { href: '#proyectos', label: 'Proyectos' },
+  { href: '#sobre-mi', label: 'Sobre mí' },
+  { href: '#contacto', label: 'Contactar' },
+];
 
 export const Navbar = () => {
-  const { scrollY } = useScroll();
+  const [active, setActive] = useState('#top');
 
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    // Cambiar el fondo si ha bajado un poco para que no se pierda el texto
-    if (latest > 50) {
-      setIsScrolled(true);
-    } else {
-      setIsScrolled(false);
-    }
-  });
+  useEffect(() => {
+    const ids = links.map((l) => l.href.slice(1));
+    const onScroll = () => {
+      let current = '#top';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) current = `#${id}`;
+      }
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-500 ${
-        isScrolled ? 'bg-dark/80 backdrop-blur-md' : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        <span className="text-xl font-bold tracking-widest text-neonCyan drop-shadow-[0_0_10px_rgba(34,211,238,0.5)]">
-          L. MARTÍNEZ
-        </span>
-        <div className="hidden md:flex gap-6 text-sm font-semibold tracking-wide text-steel">
-          <a href="#historia" className="hover:text-neonCyan transition-colors">HISTORIA</a>
-          <a href="#experiencia" className="hover:text-neonPurple transition-colors">SOBRE MÍ</a>
-          <a href="#habilidades" className="hover:text-neonEmerald transition-colors">HABILIDADES</a>
-          <a href="#servicios" className="hover:text-neonCyan transition-colors">SERVICIOS</a>
-          <a href="#proyectos" className="hover:text-neonPurple transition-colors">PROYECTOS</a>
-          <a href="#contacto" className="hover:text-pearl transition-colors">CONTACTO</a>
-        </div>
-      </div>
-    </nav>
+    <header className="sticky top-4 z-50 flex justify-center px-4">
+      <nav
+        aria-label="Principal"
+        className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/10 bg-black/50 px-2 py-1.5 backdrop-blur-md"
+      >
+        {links.map((l) => (
+          <a
+            key={l.href}
+            href={l.href}
+            className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition sm:px-4 ${
+              active === l.href ? 'bg-white/10 text-white' : 'text-muted hover:text-white'
+            }`}
+          >
+            {l.label}
+          </a>
+        ))}
+      </nav>
+    </header>
   );
 };
