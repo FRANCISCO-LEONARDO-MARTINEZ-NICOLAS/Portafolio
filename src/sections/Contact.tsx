@@ -3,6 +3,7 @@ import { Mail, Phone, MessageCircle, Send } from 'lucide-react';
 import emailjs from 'emailjs-com';
 import { Reveal } from '../components/Reveal';
 import { profile } from '../data/profile';
+import { GithubIcon, LinkedinIcon } from '../components/BrandIcons';
 
 const inputCls =
   'w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-white/30';
@@ -52,6 +53,8 @@ export const Contact = () => {
           <a href={`mailto:${profile.email}`} className="pill"><Mail className="h-4 w-4" /> {profile.email}</a>
           <a href={profile.phoneHref} className="pill"><Phone className="h-4 w-4" /> {profile.phone}</a>
           <button onClick={whatsapp} className="pill"><MessageCircle className="h-4 w-4" /> WhatsApp</button>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="pill"><LinkedinIcon /> LinkedIn</a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="pill"><GithubIcon /> GitHub</a>
         </div>
 
         <form onSubmit={onSubmit} className="mx-auto mt-10 max-w-lg space-y-4 rounded-2xl border border-white/10 bg-surface p-5 md:p-6">

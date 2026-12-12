@@ -23,7 +23,7 @@ export const SkillsCarousel = () => {
   const [active, setActive] = useState(skillGroups[0].label);
 
   const group = skillGroups.find((g) => g.label === active) ?? skillGroups[0];
-  const base = group.items.map((name) => ({ name, group: group.label }));
+  const base = group.items.map((it) => ({ name: it.name, logos: it.logos, group: group.label }));
   const copies = Math.max(1, Math.ceil(MIN_CARDS / base.length));
   const items = Array.from({ length: copies }, () => base).flat();
   const n = items.length;
@@ -126,8 +126,8 @@ export const SkillsCarousel = () => {
       </div>
 
       <ul className="sr-only">
-        {group.items.map((name) => (
-          <li key={name}>{group.label}: {name}</li>
+        {group.items.map((it) => (
+          <li key={it.name}>{group.label}: {it.name}</li>
         ))}
       </ul>
 
@@ -155,6 +155,7 @@ export const SkillsCarousel = () => {
           >
             {items.map((it, i) => {
               const Icon = ICONS[it.group] ?? Sparkles;
+              const logos = it.logos;
               return (
                 <div
                   key={`${active}-${i}`}
@@ -169,9 +170,23 @@ export const SkillsCarousel = () => {
                     transform: `rotateY(${i * step}deg) translateZ(${radius}px)`,
                   }}
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-500/15 text-purple-300">
-                    <Icon className="h-5 w-5" />
-                  </span>
+                  {logos ? (
+                    <span className="flex h-12 items-center justify-center gap-1 rounded-lg bg-white p-1">
+                      {logos.map((logo) => (
+                        <img
+                          key={logo}
+                          src={`${import.meta.env.BASE_URL}${logo.replace(/^\//, '')}`}
+                          alt=""
+                          draggable={false}
+                          className={`${logos.length > 1 ? 'w-7' : 'w-10'} h-10 object-contain`}
+                        />
+                      ))}
+                    </span>
+                  ) : (
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-purple-500/15 text-purple-300">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                  )}
                   <span className="px-2 text-sm font-semibold leading-tight text-white">{it.name}</span>
                   <span className="text-[10px] uppercase tracking-wider text-muted">{it.group}</span>
                 </div>

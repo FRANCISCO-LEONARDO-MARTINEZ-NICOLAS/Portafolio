@@ -8,8 +8,7 @@ export const profile = {
   whatsapp: '525613237943',
   cv: '/CV_Leonardo_Martinez_Nicolas.pdf',
   github: 'https://github.com/FRANCISCO-LEONARDO-MARTINEZ-NICOLAS',
-  // Pendiente: coloca aquí tu URL de LinkedIn (si está vacío, el botón no se muestra)
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/leonardo-martinez-dev/',
   // Foto principal (ideal: PNG sin fondo, medio cuerpo) y foto secundaria
   portrait: '/images/Leonardo.jpeg',
   secondaryPhoto: '/images/Leonardo2.jpeg',
@@ -18,12 +17,56 @@ export const profile = {
   specialty: 'desarrollo full-stack y arquitectura de software',
 };
 
-export const skillGroups: { label: string; items: string[] }[] = [
-  { label: 'Frontend', items: ['React', 'TypeScript', 'Tailwind CSS', 'HTML/CSS'] },
-  { label: 'Backend', items: ['C#', '.NET Core', 'Node.js', 'Express'] },
-  { label: 'Datos', items: ['SQL Server', 'PostgreSQL', 'MongoDB', 'MySQL', 'Data Warehouse'] },
-  { label: 'Herramientas', items: ['Git/GitHub', 'Docker', 'Azure DevOps', 'Swagger/OpenAPI', 'Postman'] },
-  { label: 'IA', items: ['Prompt Engineering', 'Ollama'] },
+export type Skill = { name: string; logos?: string[] };
+
+const L = (file: string) => `/images/${file}`;
+
+export const skillGroups: { label: string; items: Skill[] }[] = [
+  {
+    label: 'Frontend',
+    items: [
+      { name: 'React', logos: [L('react.webp')] },
+      { name: 'TypeScript', logos: [L('typescript.png')] },
+      { name: 'Tailwind CSS', logos: [L('tailwind.png')] },
+      { name: 'HTML/CSS', logos: [L('html.png'), L('css3.jpg')] },
+    ],
+  },
+  {
+    label: 'Backend',
+    items: [
+      { name: 'C#', logos: [L('c-sharp.png')] },
+      { name: '.NET Core', logos: [L('dotnet.png')] },
+      { name: 'Node.js', logos: [L('node.png')] },
+      { name: 'Express' }, // pendiente: logo
+    ],
+  },
+  {
+    label: 'Datos',
+    items: [
+      { name: 'SQL Server', logos: [L('sqlserver.webp')] },
+      { name: 'PostgreSQL', logos: [L('postgresql.png')] },
+      { name: 'MongoDB', logos: [L('mongodb.png')] },
+      { name: 'MySQL', logos: [L('mysql.png')] },
+      { name: 'Data Warehouse' }, // sin logo oficial: usa ícono genérico
+    ],
+  },
+  {
+    label: 'Herramientas',
+    items: [
+      { name: 'Git/GitHub', logos: [L('git.png'), L('github.png')] },
+      { name: 'Docker', logos: [L('docker.png')] },
+      { name: 'Azure DevOps', logos: [L('azuredevops.png')] },
+      { name: 'Swagger/OpenAPI', logos: [L('swagger.png')] },
+      { name: 'Postman', logos: [L('postman.webp')] },
+    ],
+  },
+  {
+    label: 'IA',
+    items: [
+      { name: 'Prompt Engineering' }, // sin logo oficial: usa ícono genérico
+      { name: 'Ollama', logos: [L('ollama-icon.webp')] },
+    ],
+  },
 ];
 
 export const experience = [
