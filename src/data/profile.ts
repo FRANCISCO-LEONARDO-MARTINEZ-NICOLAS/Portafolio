@@ -3,9 +3,6 @@ export const profile = {
   fullName: 'Francisco Leonardo Martínez Nicolás',
   location: 'CDMX, México',
   email: 'leonardomtz000426@gmail.com',
-  phone: '+52 56 1323 7943',
-  phoneHref: 'tel:+525613237943',
-  whatsapp: '525613237943',
   cv: '/CV_Leonardo_Martinez_Nicolas.pdf',
   github: 'https://github.com/FRANCISCO-LEONARDO-MARTINEZ-NICOLAS',
   linkedin: 'https://www.linkedin.com/in/leonardo-martinez-dev/',
@@ -36,6 +33,9 @@ export const skillGroups: { label: string; items: Skill[] }[] = [
     items: [
       { name: 'C#', logos: [L('c-sharp.png')] },
       { name: '.NET Core', logos: [L('dotnet.png')] },
+      { name: 'Java' },
+      { name: 'Spring Boot' },
+      { name: 'Python' },
       { name: 'Node.js', logos: [L('node.png')] },
       { name: 'Express' }, // pendiente: logo
     ],
@@ -54,6 +54,7 @@ export const skillGroups: { label: string; items: Skill[] }[] = [
     label: 'Herramientas',
     items: [
       { name: 'Git/GitHub', logos: [L('git.png'), L('github.png')] },
+      { name: 'Plane' },
       { name: 'Docker', logos: [L('docker.png')] },
       { name: 'Azure DevOps', logos: [L('azuredevops.png')] },
       { name: 'Swagger/OpenAPI', logos: [L('swagger.png')] },

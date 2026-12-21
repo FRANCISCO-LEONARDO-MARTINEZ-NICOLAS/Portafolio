@@ -1,11 +1,14 @@
 import { Navbar } from './components/Navbar';
 import GradientWaves from './components/GradientWaves';
+import { EdgeDrawer, useEdgeDrawer } from './components/EdgeDrawer';
 import { Hero } from './sections/Hero';
 import { Projects } from './sections/Projects';
 import { About } from './sections/About';
 import { Contact } from './sections/Contact';
 
 function App() {
+  const drawer = useEdgeDrawer();
+
   return (
     <div className="min-h-screen">
       {/* Fondo de olas fijo. Es negro de base para que la foto del Hero (mix-blend screen) siga fundiéndose. */}
@@ -43,11 +46,12 @@ function App() {
         <div className="absolute inset-0 bg-black/40" />
       </div>
 
-      <Navbar />
+      <Navbar onOpenProfile={drawer.openPinned} profileOpen={drawer.open} />
+      <EdgeDrawer {...drawer} />
       <main>
         <Hero />
-        <Projects />
         <About />
+        <Projects />
         <Contact />
       </main>
     </div>
